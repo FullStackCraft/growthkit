@@ -173,6 +173,146 @@ function NewYear() {
   );
 }
 
+function Winter({ id }: { id: string }) {
+  return (
+    <>
+      <svg className="gk-coupon-artwork" viewBox="0 0 350 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <radialGradient id={`${id}-moon`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#e0f2fe" stopOpacity=".92" />
+            <stop offset="45%" stopColor="#bae6fd" stopOpacity=".32" />
+            <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id={`${id}-sphere`} cx="34%" cy="28%" r="72%">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="58%" stopColor="#e0f2fe" />
+            <stop offset="100%" stopColor="#7dd3fc" />
+          </radialGradient>
+          <linearGradient id={`${id}-bank`} x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#f0f9ff" />
+            <stop offset="42%" stopColor="#bae6fd" />
+            <stop offset="100%" stopColor="#0b1c38" />
+          </linearGradient>
+          <linearGradient id={`${id}-bank-back`} x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#7dd3fc" stopOpacity=".52" />
+            <stop offset="100%" stopColor="#071226" stopOpacity=".9" />
+          </linearGradient>
+          <linearGradient id={`${id}-pine`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#1e4268" />
+            <stop offset="100%" stopColor="#0c2038" />
+          </linearGradient>
+          <linearGradient id={`${id}-scarf`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#f43f5e" />
+            <stop offset="55%" stopColor="#e11d48" />
+            <stop offset="100%" stopColor="#9f1239" />
+          </linearGradient>
+          <radialGradient id={`${id}-lantern`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#fef08a" stopOpacity=".95" />
+            <stop offset="40%" stopColor="#fbbf24" stopOpacity=".45" />
+            <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <circle cx="80" cy="76" r="54" fill={`url(#${id}-moon)`} opacity=".62" />
+        <path d="M88 49C74 52 64 65 66 80C68 95 81 106 96 105C84 110 69 104 62 92C54 78 59 60 73 52C78 49 83 48 88 49Z" fill="#f0f9ff" opacity=".92" />
+
+        {twinkles.map(([x, y, size], index) => (
+          <g fill={index === 2 ? '#fef08a' : '#e0f2fe'} transform={`translate(${x} ${y}) scale(${size})`} key={x}>
+            <path className="gk-coupon-twinkle" style={{ animationDelay: `${index * .22}s` }} d={star} />
+          </g>
+        ))}
+
+        <path d="M-10 326 Q85 288 175 316 T360 310 L360 405 L-10 405 Z" fill={`url(#${id}-bank-back)`} />
+
+        <g transform="translate(22 184)" opacity=".92">
+          <rect x="33" y="110" width="8" height="22" fill="#0f233a" />
+          <polygon points="37,0 8,54 66,54" fill={`url(#${id}-pine)`} />
+          <polygon points="37,0 20,32 30,28 37,35 45,28 54,32" fill="#e0f2fe" opacity=".9" />
+          <polygon points="37,32 2,86 72,86" fill={`url(#${id}-pine)`} />
+          <polygon points="37,32 16,65 28,60 37,68 46,60 58,65" fill="#bae6fd" opacity=".88" />
+          <polygon points="37,62 -4,116 78,116" fill={`url(#${id}-pine)`} />
+          <polygon points="37,62 12,94 25,89 37,97 49,89 62,94" fill="#bae6fd" opacity=".82" />
+        </g>
+
+        <g transform="translate(254 198) scale(.88)" opacity=".88">
+          <rect x="33" y="110" width="8" height="22" fill="#0f233a" />
+          <polygon points="37,0 8,54 66,54" fill={`url(#${id}-pine)`} />
+          <polygon points="37,0 20,32 30,28 37,35 45,28 54,32" fill="#e0f2fe" opacity=".88" />
+          <polygon points="37,32 2,86 72,86" fill={`url(#${id}-pine)`} />
+          <polygon points="37,32 16,65 28,60 37,68 46,60 58,65" fill="#bae6fd" opacity=".82" />
+          <polygon points="37,62 -4,116 78,116" fill={`url(#${id}-pine)`} />
+        </g>
+
+        <path d="M-10 334 Q95 308 185 330 T360 332 L360 405 L-10 405 Z" fill={`url(#${id}-bank)`} />
+        <path d="M-10 334 Q95 308 185 330 T360 332" stroke="#ffffff" strokeWidth="2" strokeOpacity=".7" fill="none" />
+
+        <ellipse cx="176" cy="342" rx="68" ry="11" fill="#082f49" fillOpacity=".38" />
+        <ellipse cx="246" cy="334" rx="32" ry="7" fill="#fbbf24" fillOpacity=".22" />
+
+        <g className="gk-winter-snowman">
+          <path d="M132 224 L92 190 L78 192 M92 190 L85 176" stroke="#5c4033" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          <circle cx="175" cy="290" r="52" fill={`url(#${id}-sphere)`} />
+          <circle cx="175" cy="222" r="39" fill={`url(#${id}-sphere)`} />
+          <circle cx="195" cy="228" r="24" fill="#fef08a" fillOpacity=".14" />
+
+          <circle cx="173" cy="214" r="3.6" fill="#0f172a" />
+          <circle cx="173" cy="230" r="3.8" fill="#0f172a" />
+          <circle cx="173" cy="246" r="3.8" fill="#0f172a" />
+          <circle cx="172" cy="213" r="1" fill="#64748b" />
+          <circle cx="172" cy="229" r="1" fill="#64748b" />
+          <circle cx="172" cy="245" r="1" fill="#64748b" />
+
+          <g className="gk-winter-scarf">
+            <path d="M188 184 C202 200 212 232 204 254 L186 250 C192 230 184 204 174 188 Z" fill={`url(#${id}-scarf)`} />
+            <line x1="189" y1="251" x2="187" y2="260" stroke="#f43f5e" strokeWidth="2.2" strokeLinecap="round" />
+            <line x1="195" y1="252" x2="194" y2="261" stroke="#f43f5e" strokeWidth="2.2" strokeLinecap="round" />
+            <line x1="201" y1="253" x2="201" y2="261" stroke="#f43f5e" strokeWidth="2.2" strokeLinecap="round" />
+          </g>
+
+          <circle cx="175" cy="158" r="30" fill={`url(#${id}-sphere)`} />
+          <path d="M148 180 Q175 193 202 180 C205 188 201 195 196 197 Q175 205 154 197 C149 195 145 188 148 180 Z" fill={`url(#${id}-scarf)`} />
+          <path d="M153 183 Q175 193 197 183" stroke="#fda4af" strokeWidth="1.4" strokeOpacity=".55" fill="none" />
+
+          <ellipse cx="157" cy="162" rx="5" ry="3" fill="#fb7185" fillOpacity=".38" />
+          <ellipse cx="192" cy="162" rx="5" ry="3" fill="#fb7185" fillOpacity=".38" />
+
+          <circle cx="164" cy="152" r="3.1" fill="#0f172a" />
+          <circle cx="185" cy="152" r="3.1" fill="#0f172a" />
+          <circle cx="163" cy="150.8" r="1" fill="#ffffff" />
+          <circle cx="184" cy="150.8" r="1" fill="#ffffff" />
+          <path d="M164 168 Q175 176 186 168" stroke="#0f172a" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+
+          <path d="M175 156 L199 161 L175 164 Z" fill="#f97316" />
+          <path d="M175 156 L199 161 L175 160 Z" fill="#fb923c" />
+
+          <g transform="translate(175 130) rotate(-5)">
+            <rect x="-34" y="-3" width="68" height="8" rx="4" fill="#0f172a" />
+            <path d="M-23 -3 L-20 -44 C-20 -46 -18 -47 -16 -47 L16 -47 C18 -47 20 -46 20 -44 L23 -3 Z" fill="#1e293b" />
+            <rect x="-21.5" y="-12" width="43" height="7" fill="#e11d48" />
+            <rect x="-21.5" y="-12" width="43" height="2" fill="#f5c451" fillOpacity=".75" />
+            <path d="M14 -12 L25 -22 M14 -12 L27 -13 M14 -12 L19 -25" stroke="#34d399" strokeWidth="2" strokeLinecap="round" />
+            <circle cx="15" cy="-12" r="2.8" fill="#fb7185" />
+            <circle cx="19" cy="-10" r="2.3" fill="#f43f5e" />
+          </g>
+
+          <path d="M210 222 L246 190 L256 182" stroke="#5c4033" strokeWidth="4.5" strokeLinecap="round" fill="none" />
+
+          <g className="gk-winter-lantern">
+            <circle cx="246" cy="228" r="44" fill={`url(#${id}-lantern)`} className="gk-winter-lantern-glow" />
+            <path d="M238 200 C238 191 254 191 254 200" stroke="#94a3b8" strokeWidth="2" fill="none" />
+            <path d="M233 206 L259 206 L253 199 L239 199 Z" fill="#1e293b" stroke="#64748b" strokeWidth="1" />
+            <rect x="236" y="206" width="20" height="26" rx="2" fill="#fef08a" fillOpacity=".28" stroke="#94a3b8" strokeWidth="1.4" />
+            <ellipse cx="246" cy="220" rx="5.5" ry="8" fill="#fbbf24" />
+            <ellipse cx="246" cy="221" rx="2.8" ry="4.5" fill="#ffffff" />
+            <rect x="234" y="232" width="24" height="5" rx="2" fill="#1e293b" stroke="#64748b" strokeWidth="1" />
+          </g>
+        </g>
+      </svg>
+      <Particles />
+    </>
+  );
+}
+
 export function CouponBannerArtwork({ artwork }: { artwork: CouponArtwork }) {
   const id = useId();
   if (artwork === 'default') return null;
@@ -180,6 +320,7 @@ export function CouponBannerArtwork({ artwork }: { artwork: CouponArtwork }) {
   return (
     <div className="gk-coupon-scene" aria-hidden="true">
       {artwork === 'christmas' ? <Christmas id={id} />
+        : artwork === 'winter' ? <Winter id={id} />
         : artwork === 'black-friday' ? <BlackFriday id={id} />
         : artwork === 'new-year' ? <NewYear />
         : artwork === 'cyber-monday' ? (

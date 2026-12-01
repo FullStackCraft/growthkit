@@ -1,4 +1,4 @@
-export type CouponArtwork = 'black-friday' | 'christmas' | 'new-year' | 'cyber-monday' | 'labor-day' | 'default';
+export type CouponArtwork = 'black-friday' | 'christmas' | 'new-year' | 'cyber-monday' | 'labor-day' | 'winter' | 'default';
 
 const seasons = [
   ['blackfriday', 'black-friday'],
@@ -9,6 +9,7 @@ const seasons = [
   ['cybermonday', 'cyber-monday'],
   ['laborday', 'labor-day'],
   ['labourday', 'labor-day'],
+  ['winter', 'winter'],
 ] as const;
 
 export function getCouponArtwork(couponName: string): CouponArtwork {

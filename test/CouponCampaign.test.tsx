@@ -156,6 +156,7 @@ test('shows a server-time countdown and compact offer with the supplied plan sco
 
 test.each([
   ['XMAS Christmas Sale', 'christmas'],
+  ['Winter Sale', 'winter'],
   ['BlackFriday 2026', 'black-friday'],
   ['Black Week', 'black-friday'],
   ["New Year's Eve", 'new-year'],
