@@ -36,6 +36,11 @@ export const couponBannerStyles = `
   --gk-accent:#f3a387; --gk-accent-soft:#ffdeaa; --gk-button-end:#f6ab94; --gk-button-ink:#3d1c19;
   --gk-deep-accent:#843c31; --gk-glow:#f6ab943a;
 }
+.gk-coupon-dialog[data-season=winter] {
+  --gk-art-dark:#071124; --gk-art-light:#1b416b; --gk-art-ink:#bae6fd;
+  --gk-accent:#7dd3fc; --gk-accent-soft:#bae6fd; --gk-button-end:#38bdf8; --gk-button-ink:#061224;
+  --gk-deep-accent:#0284c7; --gk-glow:#38bdf842;
+}
 .gk-coupon-dialog[data-season=default] {
   --gk-accent:#91abff; --gk-accent-soft:#e0e8ff; --gk-button-end:#9aa8fa; --gk-button-ink:#142345;
   --gk-deep-accent:#404daa; --gk-glow:#778aff53;
@@ -82,6 +87,15 @@ export const couponBannerStyles = `
   opacity:.85; filter:drop-shadow(0 0 3px #d9b8ff55);
   animation-name:gk-coupon-firework; animation-timing-function:cubic-bezier(.22,.61,.36,1);
 }
+.gk-winter-snowman,.gk-winter-scarf,.gk-winter-lantern,.gk-winter-lantern-glow { transform-box:fill-box; }
+.gk-winter-snowman { transform-origin:center bottom; animation:gk-winter-breathe 4.2s ease-in-out infinite alternate; }
+.gk-winter-scarf { transform-origin:30% 10%; animation:gk-winter-sway 3.4s ease-in-out infinite alternate; }
+.gk-winter-lantern { transform-origin:center top; animation:gk-winter-swing 3.8s ease-in-out infinite alternate; }
+.gk-winter-lantern-glow { transform-origin:center center; animation:gk-winter-pulse 2.4s ease-in-out infinite alternate; }
+@keyframes gk-winter-breathe { 0% { transform:translateY(0) rotate(-.5deg); } 100% { transform:translateY(-3.5px) rotate(.5deg); } }
+@keyframes gk-winter-sway { 0% { transform:rotate(-2.5deg); } 100% { transform:rotate(3.5deg); } }
+@keyframes gk-winter-swing { 0% { transform:rotate(-4deg); } 100% { transform:rotate(4deg); } }
+@keyframes gk-winter-pulse { 0% { opacity:.65; transform:scale(.95); } 100% { opacity:1; transform:scale(1.08); } }
 @keyframes gk-coupon-snow {
   0% { opacity:0; transform:translate(0,0); }
   9%,88% { opacity:var(--gk-opacity); }
@@ -235,7 +249,7 @@ export const couponBannerStyles = `
   .gk-coupon-code-row { margin-bottom:.63rem; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .gk-coupon-particles i,.gk-coupon-twinkle,.gk-coupon-burst,.gk-coupon-rocket { animation:none!important; }
+  .gk-coupon-particles i,.gk-coupon-twinkle,.gk-coupon-burst,.gk-coupon-rocket,.gk-winter-snowman,.gk-winter-scarf,.gk-winter-lantern,.gk-winter-lantern-glow { animation:none!important; }
   .gk-coupon-rocket { opacity:0; }
   .gk-coupon-particles[data-palette=snow] i { top:var(--gk-rest-y); }
 }
